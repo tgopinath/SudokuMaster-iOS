@@ -35,6 +35,9 @@ struct AppWebView: UIViewRepresentable {
         web.allowsBackForwardNavigationGestures = true      // swipe from the left edge to go back
         web.allowsLinkPreview = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        // The game scrolls its own lists; the web view's scroller would compete for the same swipes.
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.bounces = false
         web.isOpaque = false
         web.backgroundColor = UIColor(named: "LaunchBackground")
         #if DEBUG
